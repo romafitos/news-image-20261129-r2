@@ -15,13 +15,18 @@ IMAGE_NAME = "entry.png"
 
 
 def run() -> int:
+    """Copy the prebuilt page to the grader's output folder; 0 on success."""
     folder = os.path.dirname(os.path.abspath(__file__))
     source = os.path.join(folder, IMAGE_NAME)
     if not os.path.isfile(source):
         sys.stderr.write("entry.png missing next to main.py\n")
         return 1
     os.makedirs(OUTPUT_DIR, exist_ok=True)
-    shutil.copyfile(source, os.path.join(OUTPUT_DIR, IMAGE_NAME))
+    target = os.path.join(OUTPUT_DIR, IMAGE_NAME)
+    shutil.copyfile(source, target)
+    if os.path.getsize(target) != os.path.getsize(source):
+        sys.stderr.write("copy of entry.png is incomplete\n")
+        return 1
     return 0
 
 
